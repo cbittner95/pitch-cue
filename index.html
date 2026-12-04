@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch Cue — snap-judgment dance score</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pitch Cue</h1>
+    <p class="sub">A random stream of tones for instant composition. <strong>Low pitch = long move, high pitch = short move.</strong></p>
+  </header>
+
+  <section id="stage" aria-live="polite">
+    <div id="now">
+      <div id="nowLabel">Ready</div>
+      <div id="nowDetail">Press Start (or the space bar)</div>
+      <div id="beatDots" aria-hidden="true"></div>
+      <div id="progress"><div id="progressFill"></div></div>
+    </div>
+    <div class="transport">
+      <button id="startBtn" class="primary">Start</button>
+      <span id="clock">0:00 · 0 notes</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Settings</h2>
+    <div class="grid">
+      <label>Tempo (BPM)
+        <span class="row"><input id="bpm" type="range" min="30" max="220" step="1"><input id="bpmNum" type="number" min="30" max="220" step="1"></span>
+      </label>
+      <label>Number of tones
+        <input id="count" type="number" min="2" max="8" step="1">
+      </label>
+      <label>Note lengths
+        <select id="ladder">
+          <option value="dbl0.5">Doubling from ½ beat (½, 1, 2, 4 …)</option>
+          <option value="dbl1">Doubling from 1 beat (1, 2, 4, 8 …)</option>
+          <option value="dbl2">Doubling from 2 beats (2, 4, 8, 16 …)</option>
+          <option value="count">Counting beats (1, 2, 3, 4 …)</option>
+          <option value="custom">Custom (edit the table below)</option>
+        </select>
+      </label>
+      <label>Pitch intervals
+        <select id="scheme">
+          <option value="fifths">Stacked fifths (C G D A E …)</option>
+          <option value="fifthOct">Fifth / octave (C G C' G' …)</option>
+          <option value="octaves">Octaves (C C' C'' …)</option>
+          <option value="triad">Major chord tones (C E G C' …)</option>
+        </select>
+      </label>
+      <label>Lowest pitch (longest note)
+        <select id="base"></select>
+      </label>
+      <label>Randomness
+        <select id="weighting">
+          <option value="note">Every length equally likely</option>
+          <option value="time">Equal total time per length (more short notes)</option>
+        </select>
+      </label>
+    </div>
+    <div class="checks">
+      <label><input id="noRepeat" type="checkbox"> No immediate repeats</label>
+      <label><input id="click" type="checkbox"> Beat click</label>
+      <label><input id="countIn" type="checkbox"> 4-beat count-in</label>
+      <label><input id="showLength" type="checkbox"> Show length on screen</label>
+      <label>Volume <input id="volume" type="range" min="0" max="1" step="0.01"></label>
+    </div>
+    <div class="checks">
+      <label><input id="lockSeed" type="checkbox"> Replay the same sequence</label>
+      <label>Seed <input id="seed" type="text" size="10" spellcheck="false"></label>
+      <button id="newSeed" type="button" class="small">New seed</button>
+    </div>
+    <p class="hint">With “Replay the same sequence” on, Start always plays the identical series of tones for the current seed and settings, so you can rehearse and review what you made.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Tone key</h2>
+    <p class="hint">Highest pitch is the shortest note. Tap ▶ to hear a tone for its full length (ear training).</p>
+    <table id="key">
+      <thead><tr><th>Use</th><th>Pitch</th><th>Length (beats)</th><th>Note value</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Score log <button id="copyLog" type="button" class="small">Copy</button> <button id="clearLog" type="button" class="small">Clear</button></h2>
+    <p class="hint">Every tone that sounded, with where it started. Use it to review and remember the phrase.</p>
+    <ol id="log"></ol>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
